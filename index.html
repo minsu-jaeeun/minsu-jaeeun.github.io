@@ -357,7 +357,7 @@ const intro=$('intro'),bgm=$('bgm'),mb=$('music');
 document.body.style.overflow='hidden';
 const finish=()=>{intro.classList.add('done');document.body.style.overflow='';};
 $('env').addEventListener('click',()=>{if(intro.classList.contains('open'))return;intro.classList.add('open');
-  if(!mb.hidden){bgm.volume=.5;bgm.play().then(()=>mb.classList.add('on')).catch(()=>{})}
+  if(!mb.hidden){bgm.volume=.6;bgm.play().then(()=>mb.classList.add('on')).catch(()=>{})}
   setTimeout(finish,matchMedia('(prefers-reduced-motion: reduce)').matches?300:2600)});
 $('skip').addEventListener('click',finish);
 /* reveal on scroll */
@@ -385,7 +385,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('img,.ph'))e.pre
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 /* music: button only shows when music.mp3 exists */
 fetch('music.mp3',{method:'HEAD'}).then(r=>{if(r.ok)mb.hidden=false}).catch(()=>{});
-mb.addEventListener('click',()=>{if(bgm.paused){bgm.volume=.5;bgm.play().then(()=>{mb.classList.add('on');mb.setAttribute('aria-label','배경음악 끄기')}).catch(()=>toast('음악을 재생할 수 없어요'))}else{bgm.pause();mb.classList.remove('on');mb.setAttribute('aria-label','배경음악 켜기')}});
+mb.addEventListener('click',()=>{if(bgm.paused){bgm.volume=.6;bgm.play().then(()=>{mb.classList.add('on');mb.setAttribute('aria-label','배경음악 끄기')}).catch(()=>toast('음악을 재생할 수 없어요'))}else{bgm.pause();mb.classList.remove('on');mb.setAttribute('aria-label','배경음악 켜기')}});
 /* RSVP + guestbook (not connected yet) */
 const send=async p=>{if(!CONFIG.SHEET_API){toast('아직 준비 중이에요');return false}
   await fetch(CONFIG.SHEET_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});return true};
