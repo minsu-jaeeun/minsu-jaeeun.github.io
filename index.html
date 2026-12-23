@@ -402,7 +402,7 @@ const rollUp=(onTwoThirds,done)=>{let opened=0;const cp=$('stkcp'),fl=$('stkf'),
 $('env').addEventListener('click',()=>{if(intro.classList.contains('peel'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;intro.classList.add('peel');
   if(!mb.hidden){bgm.volume=.6;bgm.play().then(()=>mb.classList.add('on')).catch(()=>{})}
   if(rm){intro.classList.add('open');setTimeout(finish,300);return}
-  rollUp(()=>{intro.classList.add('open');setTimeout(finish,2600)},()=>{})});
+  rollUp(()=>{intro.classList.add('open');const sl=document.querySelector('.env .seal');setTimeout(()=>{sl.style.visibility='hidden';sl.style.display='none'},340);setTimeout(finish,2600)},()=>{})});
 $('skip').addEventListener('click',finish);
 /* reveal on scroll */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.draw .dl').forEach(p=>{const L=Math.ceil(p.getTotalLength())+1;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
