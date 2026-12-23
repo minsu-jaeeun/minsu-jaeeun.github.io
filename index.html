@@ -227,9 +227,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelecto
 .env .front{position:absolute;inset:0;z-index:3;pointer-events:none}
 .env .flap{position:absolute;left:0;right:0;top:0;height:52.5%;z-index:4;transform-origin:top;transition:transform .7s ease,z-index 0s linear .35s}
 .env .flap>svg:first-child,.env .front svg{width:100%;height:100%;display:block}
-.env .seal{position:absolute;left:50%;top:100%;width:18.2%;aspect-ratio:1/2;transform:translate(-50%,-42%);transform-origin:50% 0;filter:drop-shadow(0 .5px 1px rgba(0,0,0,.3));z-index:5}
+.env .seal{position:absolute;left:50%;top:52.5%;width:18.2%;aspect-ratio:1/2;transform:translate(-50%,-42%);transform-origin:50% 0;filter:drop-shadow(0 .5px 1px rgba(0,0,0,.3));z-index:5}
 #intro.open .flap{transform:rotateX(180deg);z-index:1}
-#intro.open .seal{opacity:0;transition:opacity 0s linear .34s}
+#intro.open .seal{opacity:0;transition:opacity .28s ease}
 #intro.open .card{transform:translateY(-50%)}
 .tap{font-size:13px;letter-spacing:.3em;color:var(--sub);animation:blink 2.4s ease-in-out infinite;text-indent:.3em}
 #intro.open .tap{opacity:0;animation:none}
@@ -243,7 +243,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelecto
     <div class="back"></div>
     <div class="card" role="img" aria-label="청첩장 표지: 오민수 그리고 장재은, 2027년 3월 20일 토요일 오전 10시 40분, 상록아트홀 L층 그랜드볼룸"></div>
     <div class="front"><svg viewBox="0 0 110 160" preserveAspectRatio="none"><path d="M0 4 L5.5 4 Q8.5 4 10.2 6.6 C25 27 39.5 50 47 74 L63 74 C70.5 50 85 27 99.8 6.6 Q101.5 4 104.5 4 L110 4 L110 160 L0 160 Z" fill="#1F2A44"/><path d="M0 4 L5.5 4 Q8.5 4 10.2 6.6 C25 27 39.5 50 47 74 M63 74 C70.5 50 85 27 99.8 6.6 Q101.5 4 104.5 4 L110 4" fill="none" stroke="#151D33" stroke-width=".55" opacity=".85"/><path d="M0 128 L46 74 L64 74 L110 128 L110 160 L0 160 Z" fill="#1A2440"/><path d="M0 128 L46 74 L64 74 L110 128" fill="none" stroke="#121A30" stroke-width=".5" opacity=".8"/></svg></div>
-    <div class="flap"><svg viewBox="0 0 110 84" preserveAspectRatio="none"><path d="M0 0 L110 0 L61 78 Q55 85 49 78 Z" fill="#26314E"/><path d="M0 0 L49 78 Q55 85 61 78 L110 0" fill="none" stroke="#18213A" stroke-width=".6" opacity=".8"/></svg><svg class="seal stk" role="img" aria-label="저희 결혼합니다 스티커" viewBox="0 0 20 40" style="overflow:visible"><defs><clipPath id="stkc"><polygon id="stkcp" points="-1,-1 21,-1 21,41 -1,41"/></clipPath></defs><g clip-path="url(#stkc)"><rect width="20" height="40" fill="#FFFFFF"/><g font-family="'Noto Serif KR','Nanum Myeongjo',serif" font-size="4.1" fill="#2B2622"><text x="13.2" y="11.3" text-anchor="middle">저</text><text x="13.2" y="16.2" text-anchor="middle">희</text><text x="7" y="11.3" text-anchor="middle">결</text><text x="7" y="16.2" text-anchor="middle">혼</text><text x="7" y="21.1" text-anchor="middle">합</text><text x="7" y="26.0" text-anchor="middle">니</text><text x="7" y="30.9" text-anchor="middle">다</text></g></g><polygon id="stkfs" points="" fill="#000" opacity=".22"/><polygon id="stkf" points="" fill="#ECE9E3" stroke="#C4BEB3" stroke-width=".18" stroke-linejoin="round"/></svg></div>
+    <div class="flap"><svg viewBox="0 0 110 84" preserveAspectRatio="none"><path d="M0 0 L110 0 L61 78 Q55 85 49 78 Z" fill="#26314E"/><path d="M0 0 L49 78 Q55 85 61 78 L110 0" fill="none" stroke="#18213A" stroke-width=".6" opacity=".8"/></svg></div><svg class="seal stk" role="img" aria-label="저희 결혼합니다 스티커" viewBox="0 0 20 40" style="overflow:visible"><defs><clipPath id="stkc"><polygon id="stkcp" points="-1,-1 21,-1 21,41 -1,41"/></clipPath></defs><g clip-path="url(#stkc)"><rect width="20" height="40" fill="#FFFFFF"/><g font-family="'Noto Serif KR','Nanum Myeongjo',serif" font-size="4.1" fill="#2B2622"><text x="13.2" y="11.3" text-anchor="middle">저</text><text x="13.2" y="16.2" text-anchor="middle">희</text><text x="7" y="11.3" text-anchor="middle">결</text><text x="7" y="16.2" text-anchor="middle">혼</text><text x="7" y="21.1" text-anchor="middle">합</text><text x="7" y="26.0" text-anchor="middle">니</text><text x="7" y="30.9" text-anchor="middle">다</text></g></g><polygon id="stkfs" points="" fill="#000" opacity=".22"/><polygon id="stkf" points="" fill="#ECE9E3" stroke="#C4BEB3" stroke-width=".18" stroke-linejoin="round"/></svg>
   </button>
   <p class="tap">봉투를 눌러 열어주세요</p>
   <button class="skip" id="skip" type="button">바로 보기</button>
@@ -402,7 +402,7 @@ const rollUp=(onTwoThirds,done)=>{let opened=0;const cp=$('stkcp'),fl=$('stkf'),
 $('env').addEventListener('click',()=>{if(intro.classList.contains('peel'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;intro.classList.add('peel');
   if(!mb.hidden){bgm.volume=.6;bgm.play().then(()=>mb.classList.add('on')).catch(()=>{})}
   if(rm){intro.classList.add('open');setTimeout(finish,300);return}
-  rollUp(()=>{intro.classList.add('open');const sl=document.querySelector('.env .seal');setTimeout(()=>{sl.style.visibility='hidden';sl.style.display='none'},340);setTimeout(finish,2600)},()=>{})});
+  rollUp(()=>{intro.classList.add('open');const sl=document.querySelector('.env .seal');setTimeout(()=>{sl.style.display='none'},320);setTimeout(finish,2600)},()=>{})});
 $('skip').addEventListener('click',finish);
 /* reveal on scroll */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.draw .dl').forEach(p=>{const L=Math.ceil(p.getTotalLength())+1;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
