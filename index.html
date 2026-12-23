@@ -227,15 +227,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelecto
 .env .front{position:absolute;inset:0;z-index:3;pointer-events:none}
 .env .flap{position:absolute;left:0;right:0;top:0;height:52.5%;z-index:4;transform-origin:top;transition:transform .7s ease,z-index 0s linear .35s}
 .env .flap>svg:first-child,.env .front svg{width:100%;height:100%;display:block}
-.env .seal{position:absolute;left:50%;top:100%;width:18.2%;aspect-ratio:1/2;transform:translate(-50%,-42%);transition:opacity .3s;filter:drop-shadow(0 .5px 1px rgba(0,0,0,.3))}
+.env .seal{position:absolute;left:50%;top:100%;width:18.2%;aspect-ratio:1/2;transform:translate(-50%,-42%);transform-origin:50% 0;filter:drop-shadow(0 .5px 1px rgba(0,0,0,.3));z-index:5}
+#intro.peel .seal{animation:peel 1s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes peel{0%{transform:translate(-50%,-42%) perspective(260px) rotateX(0)}45%{transform:translate(-50%,-42%) perspective(260px) rotateX(70deg);filter:drop-shadow(0 5px 4px rgba(0,0,0,.35)) brightness(.9)}70%{transform:translate(-50%,-70%) perspective(260px) rotateX(100deg) rotate(-6deg);opacity:1}100%{transform:translate(-50%,-190%) perspective(260px) rotateX(120deg) rotate(-14deg);opacity:0}}
 #intro.open .flap{transform:rotateX(180deg);z-index:1}
-#intro.open .seal{opacity:0}
+#intro.open .seal{opacity:0;animation:none}
 #intro.open .card{transform:translateY(-50%)}
 .tap{font-size:13px;letter-spacing:.3em;color:var(--sub);animation:blink 2.4s ease-in-out infinite;text-indent:.3em}
 #intro.open .tap{opacity:0;animation:none}
 @keyframes blink{50%{opacity:.35}}
 .skip{position:absolute;bottom:22px;font:12px 'Noto Serif KR';color:var(--sub);background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.env .card,.env .flap,#intro{transition-duration:.01s}.tap{animation:none}.music.on svg{animation:none}}
+@media(prefers-reduced-motion:reduce){#intro.peel .seal{animation:none;opacity:0}.rv{opacity:1;transform:none;transition:none}.env .card,.env .flap,#intro{transition-duration:.01s}.tap{animation:none}.music.on svg{animation:none}}
 </style></head><body>
 
 <div id="intro" role="dialog" aria-label="청첩장 열기">
@@ -387,9 +389,10 @@ const copy=async(text,msg)=>{try{await navigator.clipboard.writeText(text);toast
 const intro=$('intro'),bgm=$('bgm'),mb=$('music');
 document.body.style.overflow='hidden';
 const finish=()=>{intro.classList.add('done');document.body.style.overflow='';};
-$('env').addEventListener('click',()=>{if(intro.classList.contains('open'))return;intro.classList.add('open');
+$('env').addEventListener('click',()=>{if(intro.classList.contains('peel'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;intro.classList.add('peel');
   if(!mb.hidden){bgm.volume=.6;bgm.play().then(()=>mb.classList.add('on')).catch(()=>{})}
-  setTimeout(finish,matchMedia('(prefers-reduced-motion: reduce)').matches?300:2600)});
+  setTimeout(()=>intro.classList.add('open'),rm?0:950);
+  setTimeout(finish,rm?300:3550)});
 $('skip').addEventListener('click',finish);
 /* reveal on scroll */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.draw .dl').forEach(p=>{const L=Math.ceil(p.getTotalLength())+1;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
